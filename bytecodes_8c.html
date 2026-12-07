@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>src/interpreter/bytecodes.c file | JVM em C Interpretador de .class em C99</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="m-pixel.css" />
+  <link rel="icon" href="favicon-dark.png" type="image/png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#22272e" />
+</head>
+<body>
+<header><nav id="navigation">
+  <div class="m-container">
+    <div class="m-row">
+      <a href="index.html" id="m-navbar-brand" class="m-col-t-8 m-col-m-none m-left-m">JVM em C <span class="m-thin">Interpretador de .class em C99</span></a>
+      <div class="m-col-t-4 m-hide-m m-text-right m-nopadr">
+        <a href="#search" class="m-doc-search-icon" title="Search" onclick="return showSearch()"><svg style="height: 0.9rem;" viewBox="0 0 16 16">
+          <path id="m-doc-search-icon-path" d="m6 0c-3.31 0-6 2.69-6 6 0 3.31 2.69 6 6 6 1.49 0 2.85-0.541 3.89-1.44-0.0164 0.338 0.147 0.759 0.5 1.15l3.22 3.79c0.552 0.614 1.45 0.665 2 0.115 0.55-0.55 0.499-1.45-0.115-2l-3.79-3.22c-0.392-0.353-0.812-0.515-1.15-0.5 0.895-1.05 1.44-2.41 1.44-3.89 0-3.31-2.69-6-6-6zm0 1.56a4.44 4.44 0 0 1 4.44 4.44 4.44 4.44 0 0 1-4.44 4.44 4.44 4.44 0 0 1-4.44-4.44 4.44 4.44 0 0 1 4.44-4.44z"/>
+        </svg></a>
+        <a id="m-navbar-show" href="#navigation" title="Show navigation"></a>
+        <a id="m-navbar-hide" href="#" title="Hide navigation"></a>
+      </div>
+      <div id="m-navbar-collapse" class="m-col-t-12 m-show-m m-col-m-none m-right-m">
+        <div class="m-row">
+          <ol class="m-col-t-12 m-col-m-none">
+            <li><a href="pages.html">Pages</a></li>
+            <li><a href="files.html">Files</a></li>
+          </ol>
+          <ol class="m-col-t-6 m-col-m-none" start="3">
+            <li class="m-show-m"><a href="#search" class="m-doc-search-icon" title="Search" onclick="return showSearch()"><svg style="height: 0.9rem;" viewBox="0 0 16 16">
+              <use href="#m-doc-search-icon-path" />
+            </svg></a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav></header>
+<main><article>
+  <div class="m-container m-container-inflatable">
+    <div class="m-row">
+      <div class="m-col-l-10 m-push-l-1">
+        <h1>
+          <span class="m-breadcrumb"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a>/</span><span class="m-breadcrumb"><a href="dir_4904b5727094acb85f1fb3ce4b540d24.html">interpreter</a>/</span>bytecodes.c <span class="m-thin">file</span>
+        </h1>
+        <p><span></span></p>
+        <nav class="m-block m-default">
+          <h3>Contents</h3>
+          <ul>
+            <li>
+              Reference
+              <ul>
+                <li><a href="#func-members">Functions</a></li>
+                <li><a href="#var-members">Variables</a></li>
+                <li><a href="#define-members">Defines</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        <section id="func-members">
+          <h2><a href="#func-members">Functions</a></h2>
+          <dl class="m-doc">
+            <dt id="a3b879d2ac5a22861442c77c20f2e4a45">
+              <span class="m-doc-wrap-bumper">void <a href="#a3b879d2ac5a22861442c77c20f2e4a45" class="m-doc-self">nop</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ac9b01e862ddf93d6f3aa2ee68ac948fa">
+              <span class="m-doc-wrap-bumper">void <a href="#ac9b01e862ddf93d6f3aa2ee68ac948fa" class="m-doc-self">aconst_null</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a4539772923d545044a71f22667e7e71e">
+              <span class="m-doc-wrap-bumper">void <a href="#a4539772923d545044a71f22667e7e71e" class="m-doc-self">bipush</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a214a8a94547f3dcef40acb954e2f702d">
+              <span class="m-doc-wrap-bumper">void <a href="#a214a8a94547f3dcef40acb954e2f702d" class="m-doc-self">sipush</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aa65f6b1652126d74cc338943f025919c">
+              <span class="m-doc-wrap-bumper">void <a href="#aa65f6b1652126d74cc338943f025919c" class="m-doc-self">ldc</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a318e7449aa1b8feb75269d15d291aee0">
+              <span class="m-doc-wrap-bumper">void <a href="#a318e7449aa1b8feb75269d15d291aee0" class="m-doc-self">ldc_w</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a6a2c41408a185b7a51357f8c8b7a1570">
+              <span class="m-doc-wrap-bumper">void <a href="#a6a2c41408a185b7a51357f8c8b7a1570" class="m-doc-self">ldc2_w</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a894257a66d577b3603c0f40ee8202a13">
+              <span class="m-doc-wrap-bumper">void <a href="#a894257a66d577b3603c0f40ee8202a13" class="m-doc-self">iload</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a4bc0ad462018a8b06d85397612f1c002">
+              <span class="m-doc-wrap-bumper">void <a href="#a4bc0ad462018a8b06d85397612f1c002" class="m-doc-self">fload</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a1dc781353b3f6613c0c906f4b2114395">
+              <span class="m-doc-wrap-bumper">void <a href="#a1dc781353b3f6613c0c906f4b2114395" class="m-doc-self">lload</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a571e7e8c952986492e855bbe371a2a7c">
+              <span class="m-doc-wrap-bumper">void <a href="#a571e7e8c952986492e855bbe371a2a7c" class="m-doc-self">dload</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a692fcb9c12d13e89a73ebc9ead47c952">
+              <span class="m-doc-wrap-bumper">void <a href="#a692fcb9c12d13e89a73ebc9ead47c952" class="m-doc-self">aload</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="af6768da57bd6cb5c149f92096c661718">
+              <span class="m-doc-wrap-bumper">void <a href="#af6768da57bd6cb5c149f92096c661718" class="m-doc-self">istore</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a1387deb5f811e7a7b16961f45865442e">
+              <span class="m-doc-wrap-bumper">void <a href="#a1387deb5f811e7a7b16961f45865442e" class="m-doc-self">fstore</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="abb97dfbb5ded2b615cdb42738e138df1">
+              <span class="m-doc-wrap-bumper">void <a href="#abb97dfbb5ded2b615cdb42738e138df1" class="m-doc-self">lstore</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ac0fc60a7097f5b2133a73500ae772e42">
+              <span class="m-doc-wrap-bumper">void <a href="#ac0fc60a7097f5b2133a73500ae772e42" class="m-doc-self">dstore</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a57b6e43330a76932060bcc20368faf5b">
+              <span class="m-doc-wrap-bumper">void <a href="#a57b6e43330a76932060bcc20368faf5b" class="m-doc-self">astore</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aa35ace6abc9af14737d657da3ed1e236">
+              <span class="m-doc-wrap-bumper">void <a href="#aa35ace6abc9af14737d657da3ed1e236" class="m-doc-self">pop</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a470cc664be1418544d11f23ccd653947">
+              <span class="m-doc-wrap-bumper">void <a href="#a470cc664be1418544d11f23ccd653947" class="m-doc-self">pop2</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ad612bcaab00b0cd3fef4db79f24f2921">
+              <span class="m-doc-wrap-bumper">void <a href="#ad612bcaab00b0cd3fef4db79f24f2921" class="m-doc-self">dup</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ae1624878220178d3182749ada302911e">
+              <span class="m-doc-wrap-bumper">void <a href="#ae1624878220178d3182749ada302911e" class="m-doc-self">dup_x1</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a45d52c446bd43fc717de412504af58e0">
+              <span class="m-doc-wrap-bumper">void <a href="#a45d52c446bd43fc717de412504af58e0" class="m-doc-self">dup_x2</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a54d6247f2398f3b01c526f22413ef1cb">
+              <span class="m-doc-wrap-bumper">void <a href="#a54d6247f2398f3b01c526f22413ef1cb" class="m-doc-self">dup2</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a5181a541ff38628edcdebb630e4bcae9">
+              <span class="m-doc-wrap-bumper">void <a href="#a5181a541ff38628edcdebb630e4bcae9" class="m-doc-self">dup2_x1</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ad55a358320754e6abee2fba28a073d17">
+              <span class="m-doc-wrap-bumper">void <a href="#ad55a358320754e6abee2fba28a073d17" class="m-doc-self">dup2_x2</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a7aa46152cb77977706296b56118ead6f">
+              <span class="m-doc-wrap-bumper">void <a href="#a7aa46152cb77977706296b56118ead6f" class="m-doc-self">swap</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a05772f633aed015db61c3c6a794972a6">
+              <span class="m-doc-wrap-bumper">void <a href="#a05772f633aed015db61c3c6a794972a6" class="m-doc-self">idiv</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ac7f4be0e5376a7ec9bf44361a53a9854">
+              <span class="m-doc-wrap-bumper">void <a href="#ac7f4be0e5376a7ec9bf44361a53a9854" class="m-doc-self">irem</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a9e7033e5b116221ae193c12f3d24bdce">
+              <span class="m-doc-wrap-bumper">void <a href="#a9e7033e5b116221ae193c12f3d24bdce" class="m-doc-self">ineg</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ab83b05be1660a676151753890488f4bd">
+              <span class="m-doc-wrap-bumper">void <a href="#ab83b05be1660a676151753890488f4bd" class="m-doc-self">ishl</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a5daaafa7f864878f15ed2b091df5d29a">
+              <span class="m-doc-wrap-bumper">void <a href="#a5daaafa7f864878f15ed2b091df5d29a" class="m-doc-self">ishr</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a8d11dddef67ffa04c1906464d1f3db31">
+              <span class="m-doc-wrap-bumper">void <a href="#a8d11dddef67ffa04c1906464d1f3db31" class="m-doc-self">iushr</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ad54ed81e48d9d88b317c93f50c535770">
+              <span class="m-doc-wrap-bumper">void <a href="#ad54ed81e48d9d88b317c93f50c535770" class="m-doc-self">iinc</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a46a96b3f02e84a3cf669f947ccdbd8c4">
+              <span class="m-doc-wrap-bumper">void <a href="#a46a96b3f02e84a3cf669f947ccdbd8c4" class="m-doc-self">ldiv_</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a10d79baf6b6febc1239e926edc1ad4bb">
+              <span class="m-doc-wrap-bumper">void <a href="#a10d79baf6b6febc1239e926edc1ad4bb" class="m-doc-self">lrem</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a092424981d5d625bae33942001a80c2a">
+              <span class="m-doc-wrap-bumper">void <a href="#a092424981d5d625bae33942001a80c2a" class="m-doc-self">lneg</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a8b345762eb1240639917360872df92e0">
+              <span class="m-doc-wrap-bumper">void <a href="#a8b345762eb1240639917360872df92e0" class="m-doc-self">lshl</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="adea8c7f6df3d2d38c1990dccc477fc51">
+              <span class="m-doc-wrap-bumper">void <a href="#adea8c7f6df3d2d38c1990dccc477fc51" class="m-doc-self">lshr</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="acd8c5b7dd90db78f19e8c19c7937f27d">
+              <span class="m-doc-wrap-bumper">void <a href="#acd8c5b7dd90db78f19e8c19c7937f27d" class="m-doc-self">lushr</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a69360d03ca48f38c95a7e6a4ea6a037a">
+              <span class="m-doc-wrap-bumper">void <a href="#a69360d03ca48f38c95a7e6a4ea6a037a" class="m-doc-self">frem</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="addef61402fa72c5823b4fc47e655d907">
+              <span class="m-doc-wrap-bumper">void <a href="#addef61402fa72c5823b4fc47e655d907" class="m-doc-self">drem</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a3d6c85625ffc78f86d5af3c4e7312acd">
+              <span class="m-doc-wrap-bumper">void <a href="#a3d6c85625ffc78f86d5af3c4e7312acd" class="m-doc-self">fneg</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a8f8d9c2ff640dd234627d88eeada81f9">
+              <span class="m-doc-wrap-bumper">void <a href="#a8f8d9c2ff640dd234627d88eeada81f9" class="m-doc-self">dneg</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a941218d8eb75cda2e2558c1e671a592d">
+              <span class="m-doc-wrap-bumper">void <a href="#a941218d8eb75cda2e2558c1e671a592d" class="m-doc-self">i2l</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ab3a3d04c4f12e13f3bb406e26905d0ea">
+              <span class="m-doc-wrap-bumper">void <a href="#ab3a3d04c4f12e13f3bb406e26905d0ea" class="m-doc-self">i2f</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ac018d78b68279cf8c45c2b61387710d8">
+              <span class="m-doc-wrap-bumper">void <a href="#ac018d78b68279cf8c45c2b61387710d8" class="m-doc-self">i2d</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a2ff169958831775011c340cc9c8035b6">
+              <span class="m-doc-wrap-bumper">void <a href="#a2ff169958831775011c340cc9c8035b6" class="m-doc-self">l2i</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a39df4e3107a91c920bdc25d62644f621">
+              <span class="m-doc-wrap-bumper">void <a href="#a39df4e3107a91c920bdc25d62644f621" class="m-doc-self">l2f</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a3141652317a6e537159161a9fd66d6eb">
+              <span class="m-doc-wrap-bumper">void <a href="#a3141652317a6e537159161a9fd66d6eb" class="m-doc-self">l2d</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="af8a20724edf0e982a99ffa645bfcb670">
+              <span class="m-doc-wrap-bumper">void <a href="#af8a20724edf0e982a99ffa645bfcb670" class="m-doc-self">f2i</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a89bcc7f9c769c23cb0cbfdc503efc872">
+              <span class="m-doc-wrap-bumper">void <a href="#a89bcc7f9c769c23cb0cbfdc503efc872" class="m-doc-self">f2l</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a7b7914f768052a99eddedcd857ee8b2f">
+              <span class="m-doc-wrap-bumper">void <a href="#a7b7914f768052a99eddedcd857ee8b2f" class="m-doc-self">f2d</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a48e5d619d4196ec3f1e7675271d80cea">
+              <span class="m-doc-wrap-bumper">void <a href="#a48e5d619d4196ec3f1e7675271d80cea" class="m-doc-self">d2i</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ab548518d3936f36493a856e81b1ac9b9">
+              <span class="m-doc-wrap-bumper">void <a href="#ab548518d3936f36493a856e81b1ac9b9" class="m-doc-self">d2l</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a2771e55dfc0a2ad25d012ff05ade31bc">
+              <span class="m-doc-wrap-bumper">void <a href="#a2771e55dfc0a2ad25d012ff05ade31bc" class="m-doc-self">d2f</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a6d2b1f95e2b460d4d84f62d47af11328">
+              <span class="m-doc-wrap-bumper">void <a href="#a6d2b1f95e2b460d4d84f62d47af11328" class="m-doc-self">i2b</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ade2d88c6f9424c94f47be8279670b90f">
+              <span class="m-doc-wrap-bumper">void <a href="#ade2d88c6f9424c94f47be8279670b90f" class="m-doc-self">i2c</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a60c1faac92db3acf0bedb6e2adf60131">
+              <span class="m-doc-wrap-bumper">void <a href="#a60c1faac92db3acf0bedb6e2adf60131" class="m-doc-self">i2s</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a2a7b5c5f6017290bdd9bf045921d7e2f">
+              <span class="m-doc-wrap-bumper">void <a href="#a2a7b5c5f6017290bdd9bf045921d7e2f" class="m-doc-self">lcmp</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a37bd16b699843a75ec9d595243b0ae67">
+              <span class="m-doc-wrap-bumper">void <a href="#a37bd16b699843a75ec9d595243b0ae67" class="m-doc-self">goto_</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a84faa9aa311feee2af889253668dda1c">
+              <span class="m-doc-wrap-bumper">void <a href="#a84faa9aa311feee2af889253668dda1c" class="m-doc-self">goto_w</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a11e6146516bb797a10c5b88003509885">
+              <span class="m-doc-wrap-bumper">void <a href="#a11e6146516bb797a10c5b88003509885" class="m-doc-self">tableswitch</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a10de3c202bc3476e186ab0e2aeaa708f">
+              <span class="m-doc-wrap-bumper">void <a href="#a10de3c202bc3476e186ab0e2aeaa708f" class="m-doc-self">lookupswitch</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a2072f83b0dfa23c95276fcf3c6035b2b">
+              <span class="m-doc-wrap-bumper">void <a href="#a2072f83b0dfa23c95276fcf3c6035b2b" class="m-doc-self">return_</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aca7b3228d121bc89e05d398eee30c3d6">
+              <span class="m-doc-wrap-bumper">void <a href="#aca7b3228d121bc89e05d398eee30c3d6" class="m-doc-self">ireturn</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="adf86fbfc1a7e37dca6517e0019f21fbb">
+              <span class="m-doc-wrap-bumper">void <a href="#adf86fbfc1a7e37dca6517e0019f21fbb" class="m-doc-self">lreturn</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a1aba92887bc9a7d8ba03c1e315eef79f">
+              <span class="m-doc-wrap-bumper">void <a href="#a1aba92887bc9a7d8ba03c1e315eef79f" class="m-doc-self">freturn</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a40c09c40fb277f3fdb1a0bea6ddaeaf8">
+              <span class="m-doc-wrap-bumper">void <a href="#a40c09c40fb277f3fdb1a0bea6ddaeaf8" class="m-doc-self">areturn</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a870268c55aa065194328e5ae82ed1e3d">
+              <span class="m-doc-wrap-bumper">void <a href="#a870268c55aa065194328e5ae82ed1e3d" class="m-doc-self">dreturn</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ae4af6c3af1d5601f5afb41ffea21ea12">
+              <span class="m-doc-wrap-bumper">void <a href="#ae4af6c3af1d5601f5afb41ffea21ea12" class="m-doc-self">getstatic</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ac285cd0226f77438ae9bf4244cbe1efa">
+              <span class="m-doc-wrap-bumper">void <a href="#ac285cd0226f77438ae9bf4244cbe1efa" class="m-doc-self">putstatic</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aef7ad9d488823f53492995cda34e864d">
+              <span class="m-doc-wrap-bumper">void <a href="#aef7ad9d488823f53492995cda34e864d" class="m-doc-self">new_</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a72a22e7bfd3f0a3d92192b2d5498857f">
+              <span class="m-doc-wrap-bumper">void <a href="#a72a22e7bfd3f0a3d92192b2d5498857f" class="m-doc-self">getfield</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a1f70eb5115368b0fd7f00aecd503a6d7">
+              <span class="m-doc-wrap-bumper">void <a href="#a1f70eb5115368b0fd7f00aecd503a6d7" class="m-doc-self">putfield</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a694aa85813c95ca1a2832a86f69dd7ba">
+              <span class="m-doc-wrap-bumper">auto <a href="#a694aa85813c95ca1a2832a86f69dd7ba" class="m-doc-self">invoke_this</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame,
+              const char* desc) -&gt; <a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="abd6ec8915d1967227bb8efa2698dee13">
+              <span class="m-doc-wrap-bumper">void <a href="#abd6ec8915d1967227bb8efa2698dee13" class="m-doc-self">invokevirtual</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a09c473e39a10c47a8453a835e7a8e3a3">
+              <span class="m-doc-wrap-bumper">void <a href="#a09c473e39a10c47a8453a835e7a8e3a3" class="m-doc-self">invokeinterface</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="af85df816055c2a2b3df374daac3cd623">
+              <span class="m-doc-wrap-bumper">void <a href="#af85df816055c2a2b3df374daac3cd623" class="m-doc-self">invokespecial</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a895964a3edda51c606d75aa022703b89">
+              <span class="m-doc-wrap-bumper">void <a href="#a895964a3edda51c606d75aa022703b89" class="m-doc-self">invokestatic</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a15f5ed9592709ca517f48c87cc7f958c">
+              <span class="m-doc-wrap-bumper">void <a href="#a15f5ed9592709ca517f48c87cc7f958c" class="m-doc-self">newarray</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a8a45a8acf195b366bec63252e9d4802f">
+              <span class="m-doc-wrap-bumper">void <a href="#a8a45a8acf195b366bec63252e9d4802f" class="m-doc-self">anewarray</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a8330a6f0f6910c8113845a1734571a2b">
+              <span class="m-doc-wrap-bumper">void <a href="#a8330a6f0f6910c8113845a1734571a2b" class="m-doc-self">arraylength</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a9d2324bdfded78af969ae00c642228c3">
+              <span class="m-doc-wrap-bumper">auto <a href="#a9d2324bdfded78af969ae00c642228c3" class="m-doc-self">array_tipo</a>(</span><span class="m-doc-wrap">char letra) -&gt; <a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a9a6eb9e2459aca701652576b232bcd9e">
+              <span class="m-doc-wrap-bumper">auto <a href="#a9a6eb9e2459aca701652576b232bcd9e" class="m-doc-self">array_multi</a>(</span><span class="m-doc-wrap">const char* desc,
+              <a href="types_8h.html#a6cbbd184fa2df78cc5d5fe4d7104223a" class="m-doc">s4</a>* tamanhos,
+              int dims) -&gt; <a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ab16553c3c140da4443a1d3666c884024">
+              <span class="m-doc-wrap-bumper">void <a href="#ab16553c3c140da4443a1d3666c884024" class="m-doc-self">multianewarray</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aaadba828295f813691587fd20d93ce8e">
+              <span class="m-doc-wrap-bumper"><a href="#aaadba828295f813691587fd20d93ce8e" class="m-doc-self">XASTORE</a>(</span><span class="m-doc-wrap"><a href="bytecodes_8h.html#a2a4fa8c6ccbd1018384fbebec6e5e8f1" class="m-doc">bastore</a>,
+              array-&gt; tipo = =<a href="heap_8h.html#a0e8a8b48170a0331603628fa115373bcae9a41de21d41da1b2f4195dd8829d6e3" class="m-doc">T_<wbr />BOOLEAN</a> ?(v&amp;1) :(<a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a>)(<a href="types_8h.html#a6cbbd184fa2df78cc5d5fe4d7104223a" class="m-doc">s4</a>)(<a href="types_8h.html#a3b6653c9d2fc6aa11ec16b971883b82a" class="m-doc">s1</a>) v) XASTORE(castore</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a997fcda06ff179a02efb7235a8a0f8cd">
+              <span class="m-doc-wrap-bumper">auto <a href="#a997fcda06ff179a02efb7235a8a0f8cd" class="m-doc-self">u4</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#a732cde1300aafb73b0ea6c2558a7a54f" class="m-doc">u2</a>) -&gt; ()</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a21e5446dfb455ba092550f81245abfc5">
+              <span class="m-doc-wrap-bumper">auto <a href="#a21e5446dfb455ba092550f81245abfc5" class="m-doc-self">instancia_de</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a> ref,
+              const char* t) -&gt; int</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a34fd7a628dcee46eecb7ad6738edcc11">
+              <span class="m-doc-wrap-bumper">void <a href="#a34fd7a628dcee46eecb7ad6738edcc11" class="m-doc-self">instanceof</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a7c120cf84477fce7fab9cda84f39b1b5">
+              <span class="m-doc-wrap-bumper">void <a href="#a7c120cf84477fce7fab9cda84f39b1b5" class="m-doc-self">checkcast</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a4aa3d8f591e9d5c2d18130f8d2097bd1">
+              <span class="m-doc-wrap-bumper">void <a href="#a4aa3d8f591e9d5c2d18130f8d2097bd1" class="m-doc-self">wide</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="af1c5901051cfb58fa2326885af709008">
+              <span class="m-doc-wrap-bumper">void <a href="#af1c5901051cfb58fa2326885af709008" class="m-doc-self">jsr</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="acd91f804c09fc1b49603ae3bf08493ee">
+              <span class="m-doc-wrap-bumper">void <a href="#acd91f804c09fc1b49603ae3bf08493ee" class="m-doc-self">jsr_w</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a527698d51b2f2ac528ab8454b422da21">
+              <span class="m-doc-wrap-bumper">void <a href="#a527698d51b2f2ac528ab8454b422da21" class="m-doc-self">ret</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a52e385869341fd1ae615055f2a02b30d">
+              <span class="m-doc-wrap-bumper">void <a href="#a52e385869341fd1ae615055f2a02b30d" class="m-doc-self">exec_bytecode</a>(</span><span class="m-doc-wrap"><a href="structFrame.html" class="m-doc">Frame</a>* frame)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ab67638ae8fcbaae127ea66909ffeae4a">
+              <span class="m-doc-wrap-bumper">void <a href="#ab67638ae8fcbaae127ea66909ffeae4a" class="m-doc-self">exec_until</a>(</span><span class="m-doc-wrap">int base)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a571e297ace9e602d5148122b79b3f4c9">
+              <span class="m-doc-wrap-bumper">void <a href="#a571e297ace9e602d5148122b79b3f4c9" class="m-doc-self">exec_loop</a>(</span><span class="m-doc-wrap">void)</span>
+            </dt>
+            <dd><span></span></dd>
+          </dl>
+        </section>
+        <section id="var-members">
+          <h2><a href="#var-members">Variables</a></h2>
+          <dl class="m-doc">
+            <dt id="af9385b87bf70976500d812016326238d">
+              <a href="bytecodes_8h.html#ae7ac47055af68931323d375f8503401a" class="m-doc">Instr</a> <a href="#af9385b87bf70976500d812016326238d" class="m-doc-self">tabela</a>
+            </dt>
+            <dd><span></span></dd>
+          </dl>
+        </section>
+        <section id="define-members">
+          <h2><a href="#define-members">Defines</a></h2>
+          <dl class="m-doc">
+            <dt id="aad9cc64d45a76ba0d37c00f8cd9caa37">
+              <span class="m-doc-wrap-bumper">#define <a href="#aad9cc64d45a76ba0d37c00f8cd9caa37" class="m-doc-self">TRACE</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="abaf806ccb8bf6ea585f5fcbc7591f092">
+              <span class="m-doc-wrap-bumper">#define <a href="#abaf806ccb8bf6ea585f5fcbc7591f092" class="m-doc-self">ICONST</a>(</span><span class="m-doc-wrap">pos,
+              valor)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a899aefb47673ffee8a76e3df8ba33037">
+              <span class="m-doc-wrap-bumper">#define <a href="#a899aefb47673ffee8a76e3df8ba33037" class="m-doc-self">LCONST</a>(</span><span class="m-doc-wrap">pos,
+              valor)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a098e58a290c20a60af1cf993ad1ee189">
+              <span class="m-doc-wrap-bumper">#define <a href="#a098e58a290c20a60af1cf993ad1ee189" class="m-doc-self">FCONST</a>(</span><span class="m-doc-wrap">pos,
+              valor)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a2aa747c685764115f8e19917c88b68bf">
+              <span class="m-doc-wrap-bumper">#define <a href="#a2aa747c685764115f8e19917c88b68bf" class="m-doc-self">DCONST</a>(</span><span class="m-doc-wrap">pos,
+              valor)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a057491c92757c219fa2c3f503860d7c2">
+              <span class="m-doc-wrap-bumper">#define <a href="#a057491c92757c219fa2c3f503860d7c2" class="m-doc-self">ILOAD</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ace8c4ac611af1718846c88a7bca49569">
+              <span class="m-doc-wrap-bumper">#define <a href="#ace8c4ac611af1718846c88a7bca49569" class="m-doc-self">FLOAD</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a4e43ed2a7152e14268534deb6cd8209a">
+              <span class="m-doc-wrap-bumper">#define <a href="#a4e43ed2a7152e14268534deb6cd8209a" class="m-doc-self">LLOAD</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a4587ed503f68b7030f2488ab3caf3b2b">
+              <span class="m-doc-wrap-bumper">#define <a href="#a4587ed503f68b7030f2488ab3caf3b2b" class="m-doc-self">DLOAD</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a7dc82e93a7d8942c47223d6da9cc1e01">
+              <span class="m-doc-wrap-bumper">#define <a href="#a7dc82e93a7d8942c47223d6da9cc1e01" class="m-doc-self">ALOAD</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a06be62d6b41c012ad1068988f60383ec">
+              <span class="m-doc-wrap-bumper">#define <a href="#a06be62d6b41c012ad1068988f60383ec" class="m-doc-self">ISTORE</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aead0d93d537e9ce80d8b066ae1c4c7f2">
+              <span class="m-doc-wrap-bumper">#define <a href="#aead0d93d537e9ce80d8b066ae1c4c7f2" class="m-doc-self">FSTORE</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="af808478811ef810089c3e42de98be2e5">
+              <span class="m-doc-wrap-bumper">#define <a href="#af808478811ef810089c3e42de98be2e5" class="m-doc-self">LSTORE</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aa5646f118c240091455b5741312fefe6">
+              <span class="m-doc-wrap-bumper">#define <a href="#aa5646f118c240091455b5741312fefe6" class="m-doc-self">DSTORE</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aaab5f1a0a7857b82f389b625b71b721e">
+              <span class="m-doc-wrap-bumper">#define <a href="#aaab5f1a0a7857b82f389b625b71b721e" class="m-doc-self">ASTORE</a>(</span><span class="m-doc-wrap">pos)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="af9eb941be9662f3ca05d2a3f638cf7b3">
+              <span class="m-doc-wrap-bumper">#define <a href="#af9eb941be9662f3ca05d2a3f638cf7b3" class="m-doc-self">IBIN</a>(</span><span class="m-doc-wrap">nome,
+              op)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a70c59b5e95ce9eca123da981345ed17c">
+              <span class="m-doc-wrap-bumper">#define <a href="#a70c59b5e95ce9eca123da981345ed17c" class="m-doc-self">LBIN</a>(</span><span class="m-doc-wrap">nome,
+              op)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a58b04593eab566d9c80554e9e2aac86f">
+              <span class="m-doc-wrap-bumper">#define <a href="#a58b04593eab566d9c80554e9e2aac86f" class="m-doc-self">FBIN</a>(</span><span class="m-doc-wrap">nome,
+              op)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a1c2d566efaa729768608e6f40eb5c08b">
+              <span class="m-doc-wrap-bumper">#define <a href="#a1c2d566efaa729768608e6f40eb5c08b" class="m-doc-self">DBIN</a>(</span><span class="m-doc-wrap">nome,
+              op)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a99cd0e297080da8700ac60cfc4aec2ae">
+              <span class="m-doc-wrap-bumper">#define <a href="#a99cd0e297080da8700ac60cfc4aec2ae" class="m-doc-self">FCMP</a>(</span><span class="m-doc-wrap">nome,
+              nan)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a991217a1a3794d99480ff9ad2438b251">
+              <span class="m-doc-wrap-bumper">#define <a href="#a991217a1a3794d99480ff9ad2438b251" class="m-doc-self">DCMP</a>(</span><span class="m-doc-wrap">nome,
+              nan)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ad12ce468cd5a74947ec297bf2ee6a1ef">
+              <span class="m-doc-wrap-bumper">#define <a href="#ad12ce468cd5a74947ec297bf2ee6a1ef" class="m-doc-self">IFZ</a>(</span><span class="m-doc-wrap">nome,
+              op)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a486942f8ea584a6163902f6536c881a3">
+              <span class="m-doc-wrap-bumper">#define <a href="#a486942f8ea584a6163902f6536c881a3" class="m-doc-self">IFICMP</a>(</span><span class="m-doc-wrap">nome,
+              op)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a66eb14b5c9143e8ba1d4d09e4e18626f">
+              <span class="m-doc-wrap-bumper">#define <a href="#a66eb14b5c9143e8ba1d4d09e4e18626f" class="m-doc-self">XALOAD</a>(</span><span class="m-doc-wrap">nome)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a2f8e7eaaa9abac32a35bd61fdc8acdb5">
+              <span class="m-doc-wrap-bumper">#define <a href="#a2f8e7eaaa9abac32a35bd61fdc8acdb5" class="m-doc-self">XALOAD2</a>(</span><span class="m-doc-wrap">nome)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a816c601f793d9b9e2f311a85e6e613bf">
+              <span class="m-doc-wrap-bumper">#define <a href="#a816c601f793d9b9e2f311a85e6e613bf" class="m-doc-self">XASTORE</a>(</span><span class="m-doc-wrap">nome,
+              conv)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="ac4038f6cdfdffe3a06341161eb80f3cd">
+              <span class="m-doc-wrap-bumper">#define <a href="#ac4038f6cdfdffe3a06341161eb80f3cd" class="m-doc-self">XASTORE2</a>(</span><span class="m-doc-wrap">nome)</span>
+            </dt>
+            <dd><span></span></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</article></main>
+<div class="m-doc-search" id="search">
+  <a href="#!" onclick="return hideSearch()"></a>
+  <div class="m-container">
+    <div class="m-row">
+      <div class="m-col-m-8 m-push-m-2">
+        <div class="m-doc-search-header m-text m-small">
+          <div><span class="m-label m-default">Tab</span> / <span class="m-label m-default">T</span> to search, <span class="m-label m-default">Esc</span> to close</div>
+          <div id="search-symbolcount">&hellip;</div>
+        </div>
+        <div class="m-doc-search-content">
+          <form>
+            <input type="search" name="q" id="search-input" placeholder="Loading &hellip;" disabled="disabled" autofocus="autofocus" autocomplete="off" spellcheck="false" />
+          </form>
+          <noscript class="m-text m-danger m-text-center">Unlike everything else in the docs, the search functionality <em>requires</em> JavaScript.</noscript>
+          <div id="search-help" class="m-text m-dim m-text-center">
+            <p class="m-noindent">Search for symbols, directories, files, pages or
+            modules. You can omit any prefix from the symbol or file path; adding a
+            <code>:</code> or <code>/</code> suffix lists all members of given symbol or
+            directory.</p>
+            <p class="m-noindent">Use <span class="m-label m-dim">&darr;</span>
+            / <span class="m-label m-dim">&uarr;</span> to navigate through the list,
+            <span class="m-label m-dim">Enter</span> to go.
+            <span class="m-label m-dim">Tab</span> autocompletes common prefix, you can
+            copy a link to the result using <span class="m-label m-dim">⌘</span>
+            <span class="m-label m-dim">L</span> while <span class="m-label m-dim">⌘</span>
+            <span class="m-label m-dim">M</span> produces a Markdown link.</p>
+          </div>
+          <div id="search-notfound" class="m-text m-warning m-text-center">Sorry, nothing was found.</div>
+          <ul id="search-results"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="search-v2.js"></script>
+<script src="searchdata-v2.js" async="async"></script>
+<footer><nav>
+  <div class="m-container">
+    <div class="m-row">
+      <div class="m-col-l-10 m-push-l-1">
+        JVM em C · Software Básico · gerado com Doxygen e m.css
+      </div>
+    </div>
+  </div>
+</nav></footer>
+</body>
+</html>

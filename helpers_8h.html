@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>include/core/helpers.h file | JVM em C Interpretador de .class em C99</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="m-pixel.css" />
+  <link rel="icon" href="favicon-dark.png" type="image/png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#22272e" />
+</head>
+<body>
+<header><nav id="navigation">
+  <div class="m-container">
+    <div class="m-row">
+      <a href="index.html" id="m-navbar-brand" class="m-col-t-8 m-col-m-none m-left-m">JVM em C <span class="m-thin">Interpretador de .class em C99</span></a>
+      <div class="m-col-t-4 m-hide-m m-text-right m-nopadr">
+        <a href="#search" class="m-doc-search-icon" title="Search" onclick="return showSearch()"><svg style="height: 0.9rem;" viewBox="0 0 16 16">
+          <path id="m-doc-search-icon-path" d="m6 0c-3.31 0-6 2.69-6 6 0 3.31 2.69 6 6 6 1.49 0 2.85-0.541 3.89-1.44-0.0164 0.338 0.147 0.759 0.5 1.15l3.22 3.79c0.552 0.614 1.45 0.665 2 0.115 0.55-0.55 0.499-1.45-0.115-2l-3.79-3.22c-0.392-0.353-0.812-0.515-1.15-0.5 0.895-1.05 1.44-2.41 1.44-3.89 0-3.31-2.69-6-6-6zm0 1.56a4.44 4.44 0 0 1 4.44 4.44 4.44 4.44 0 0 1-4.44 4.44 4.44 4.44 0 0 1-4.44-4.44 4.44 4.44 0 0 1 4.44-4.44z"/>
+        </svg></a>
+        <a id="m-navbar-show" href="#navigation" title="Show navigation"></a>
+        <a id="m-navbar-hide" href="#" title="Hide navigation"></a>
+      </div>
+      <div id="m-navbar-collapse" class="m-col-t-12 m-show-m m-col-m-none m-right-m">
+        <div class="m-row">
+          <ol class="m-col-t-12 m-col-m-none">
+            <li><a href="pages.html">Pages</a></li>
+            <li><a href="files.html">Files</a></li>
+          </ol>
+          <ol class="m-col-t-6 m-col-m-none" start="3">
+            <li class="m-show-m"><a href="#search" class="m-doc-search-icon" title="Search" onclick="return showSearch()"><svg style="height: 0.9rem;" viewBox="0 0 16 16">
+              <use href="#m-doc-search-icon-path" />
+            </svg></a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav></header>
+<main><article>
+  <div class="m-container m-container-inflatable">
+    <div class="m-row">
+      <div class="m-col-l-10 m-push-l-1">
+        <h1>
+          <span class="m-breadcrumb"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a>/</span><span class="m-breadcrumb"><a href="dir_3d69f64eaf81436fe2b22361382717e5.html">core</a>/</span>helpers.h <span class="m-thin">file</span>
+        </h1>
+        <p><span></span></p>
+        <nav class="m-block m-default">
+          <h3>Contents</h3>
+          <ul>
+            <li>
+              Reference
+              <ul>
+                <li><a href="#func-members">Functions</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        <section id="func-members">
+          <h2><a href="#func-members">Functions</a></h2>
+          <dl class="m-doc">
+            <dt id="aadec14bd7f684973f032eef2be979f66">
+              <span class="m-doc-wrap-bumper">auto <a href="#aadec14bd7f684973f032eef2be979f66" class="m-doc-self">file_size</a>(</span><span class="m-doc-wrap">FILE* f) -&gt; long</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aa886afa0f5608e144b3624e800a6d267">
+              <span class="m-doc-wrap-bumper">auto <a href="#aa886afa0f5608e144b3624e800a6d267" class="m-doc-self">read_u1</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a>** p) -&gt; <a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a67aa6afbfe5c625c3bdf9c7009c58f6a">
+              <span class="m-doc-wrap-bumper">auto <a href="#a67aa6afbfe5c625c3bdf9c7009c58f6a" class="m-doc-self">read_u2</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a>** p) -&gt; <a href="types_8h.html#a732cde1300aafb73b0ea6c2558a7a54f" class="m-doc">u2</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a46fab979ad3d6d2e03336d9a2f5fea30">
+              <span class="m-doc-wrap-bumper">auto <a href="#a46fab979ad3d6d2e03336d9a2f5fea30" class="m-doc-self">read_u4</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a>** p) -&gt; <a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a91250b150e596cd7bd8d66c08ce35fce">
+              <span class="m-doc-wrap-bumper">auto <a href="#a91250b150e596cd7bd8d66c08ce35fce" class="m-doc-self">pc_offset16</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a>* pc) -&gt; <a href="types_8h.html#a1ad7643875e80af295454566f9d548d8" class="m-doc">s2</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a95b2863d4750c442679cbc5f8ee323be">
+              <span class="m-doc-wrap-bumper">auto <a href="#a95b2863d4750c442679cbc5f8ee323be" class="m-doc-self">peek_s4</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ad9f4cdb6757615aae2fad89dab3c5470" class="m-doc">u1</a>* p) -&gt; <a href="types_8h.html#a6cbbd184fa2df78cc5d5fe4d7104223a" class="m-doc">s4</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="aa98514f650da16569ccd8184cd0442c1">
+              <span class="m-doc-wrap-bumper">auto <a href="#aa98514f650da16569ccd8184cd0442c1" class="m-doc-self">float_to_bits</a>(</span><span class="m-doc-wrap">float f) -&gt; <a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a95634f73ecf261cd52dedcc04af5d49a">
+              <span class="m-doc-wrap-bumper">auto <a href="#a95634f73ecf261cd52dedcc04af5d49a" class="m-doc-self">double_to_bits</a>(</span><span class="m-doc-wrap">double d) -&gt; <a href="types_8h.html#ae4d1c3d548028e31400378ec81026110" class="m-doc">u8</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a499e6d23472ebf6746876b7ce1291753">
+              <span class="m-doc-wrap-bumper">auto <a href="#a499e6d23472ebf6746876b7ce1291753" class="m-doc-self">bits_to_float</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ae5be1f726785414dd1b77d60df074c9d" class="m-doc">u4</a> b) -&gt; float</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a6c6bae8df6c08ab84a87e612c78f85a5">
+              <span class="m-doc-wrap-bumper">auto <a href="#a6c6bae8df6c08ab84a87e612c78f85a5" class="m-doc-self">bits_to_double</a>(</span><span class="m-doc-wrap"><a href="types_8h.html#ae4d1c3d548028e31400378ec81026110" class="m-doc">u8</a> b) -&gt; double</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a4b7776c52c6a8c7e7b3df60852bff50c">
+              <span class="m-doc-wrap-bumper">auto <a href="#a4b7776c52c6a8c7e7b3df60852bff50c" class="m-doc-self">double_to_s4</a>(</span><span class="m-doc-wrap">double x) -&gt; <a href="types_8h.html#a6cbbd184fa2df78cc5d5fe4d7104223a" class="m-doc">s4</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a17305a1ab34fbba09f1f78475b4b477f">
+              <span class="m-doc-wrap-bumper">auto <a href="#a17305a1ab34fbba09f1f78475b4b477f" class="m-doc-self">double_to_s8</a>(</span><span class="m-doc-wrap">double x) -&gt; <a href="types_8h.html#a8bd056dc6b59eae146cf2449eb1c6e4b" class="m-doc">s8</a></span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a58fb00839502fcbf18baad5263360d70">
+              <span class="m-doc-wrap-bumper">void <a href="#a58fb00839502fcbf18baad5263360d70" class="m-doc-self">opstack_push_u8</a>(</span><span class="m-doc-wrap"><a href="structOperandStack.html" class="m-doc">OperandStack</a>* s,
+              <a href="types_8h.html#ae4d1c3d548028e31400378ec81026110" class="m-doc">u8</a> v)</span>
+            </dt>
+            <dd><span></span></dd>
+            <dt id="a03b0e3bd991ac44ca972b204fe6b2dfa">
+              <span class="m-doc-wrap-bumper">auto <a href="#a03b0e3bd991ac44ca972b204fe6b2dfa" class="m-doc-self">opstack_pop_u8</a>(</span><span class="m-doc-wrap"><a href="structOperandStack.html" class="m-doc">OperandStack</a>* s) -&gt; <a href="types_8h.html#ae4d1c3d548028e31400378ec81026110" class="m-doc">u8</a></span>
+            </dt>
+            <dd><span></span></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</article></main>
+<div class="m-doc-search" id="search">
+  <a href="#!" onclick="return hideSearch()"></a>
+  <div class="m-container">
+    <div class="m-row">
+      <div class="m-col-m-8 m-push-m-2">
+        <div class="m-doc-search-header m-text m-small">
+          <div><span class="m-label m-default">Tab</span> / <span class="m-label m-default">T</span> to search, <span class="m-label m-default">Esc</span> to close</div>
+          <div id="search-symbolcount">&hellip;</div>
+        </div>
+        <div class="m-doc-search-content">
+          <form>
+            <input type="search" name="q" id="search-input" placeholder="Loading &hellip;" disabled="disabled" autofocus="autofocus" autocomplete="off" spellcheck="false" />
+          </form>
+          <noscript class="m-text m-danger m-text-center">Unlike everything else in the docs, the search functionality <em>requires</em> JavaScript.</noscript>
+          <div id="search-help" class="m-text m-dim m-text-center">
+            <p class="m-noindent">Search for symbols, directories, files, pages or
+            modules. You can omit any prefix from the symbol or file path; adding a
+            <code>:</code> or <code>/</code> suffix lists all members of given symbol or
+            directory.</p>
+            <p class="m-noindent">Use <span class="m-label m-dim">&darr;</span>
+            / <span class="m-label m-dim">&uarr;</span> to navigate through the list,
+            <span class="m-label m-dim">Enter</span> to go.
+            <span class="m-label m-dim">Tab</span> autocompletes common prefix, you can
+            copy a link to the result using <span class="m-label m-dim">⌘</span>
+            <span class="m-label m-dim">L</span> while <span class="m-label m-dim">⌘</span>
+            <span class="m-label m-dim">M</span> produces a Markdown link.</p>
+          </div>
+          <div id="search-notfound" class="m-text m-warning m-text-center">Sorry, nothing was found.</div>
+          <ul id="search-results"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="search-v2.js"></script>
+<script src="searchdata-v2.js" async="async"></script>
+<footer><nav>
+  <div class="m-container">
+    <div class="m-row">
+      <div class="m-col-l-10 m-push-l-1">
+        JVM em C · Software Básico · gerado com Doxygen e m.css
+      </div>
+    </div>
+  </div>
+</nav></footer>
+</body>
+</html>
